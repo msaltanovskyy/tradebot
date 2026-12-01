@@ -7,7 +7,8 @@
     "12h"
   ],
   "hostname": "https://open-api.bingx.com",
-  "route": "/openApi/cswap/v1/market/klines",
+  "route_candle": "/openApi/cswap/v1/market/klines",
+  "route_depth": "/openApi/cswap/v1/market/depth",
   "limit": 200,
   "timezone": 1
 }

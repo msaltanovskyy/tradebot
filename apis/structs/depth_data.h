@@ -4,11 +4,13 @@
 
 #ifndef TRADEBOTV2_DEPTHDATA_H
 #define TRADEBOTV2_DEPTHDATA_H
+#include <cstdint>
 #include <string>
 
 struct DepthData {
-    std::string bids;
-    std::string asks;
+    std::uint64_t timestamp;
+    std::vector<std::vector<std::string>> asks;
+    std::vector<std::vector<std::string>> bids;
 };
 
 #endif //TRADEBOTV2_DEPTHDATA_H

@@ -16,18 +16,16 @@ private:
     std::string route;
     std::string market;
     int64_t limit;
-    int64_t timestamp;
 public:
-    GetDepthData(std::string hostname,
+    GetDepthData(
+        std::string hostname,
         std::string route,
         std::string market,
-        int64_t limit,
-        int64_t timestamp)
+        int64_t limit)
     :hostname(std::move(hostname)),
     route(std::move(route)),
     market(std::move(market)),
-    limit(limit),
-    timestamp(timestamp){}
+    limit(limit){}
     ~GetDepthData();
 
     std::vector<DepthData> get_depth_data_response();

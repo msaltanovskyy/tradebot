@@ -7,12 +7,13 @@
 #include <cpr/cpr.h>
 #include <nlohmann/json.hpp>
 
+GetDepthData::~GetDepthData() = default;
 
 std::vector<DepthData> GetDepthData::get_depth_data_response() {
 
     std::map<std::string, std::string> params{
-        {"market", market},
-        {"interval", std::to_string(limit)}
+        {"symbol", market},
+        {"limit", std::to_string(limit)}
     };
 
     cpr::Parameters parameters = cpr::Parameters(params);
@@ -24,17 +25,14 @@ std::vector<DepthData> GetDepthData::get_depth_data_response() {
     ", response: " + response.text);
     }
 
-    nlohmann::json data = nlohmann::json::parse(response.text).at("data");
+    nlohmann::json json = nlohmann::json::parse(response.text);
+    const auto& data = json.at("data");
 
-    std::vector<DepthData> depth;
-    for (const auto& item : data) {
-        DepthData depth_data;
-        item.at("asks").get_to(depth_data.asks);
-        item.at("bids").get_to(depth_data.bids);
-        depth.push_back(std::move(depth_data));
-    }
+    DepthData depth_data;
+    data.at("T").get_to(depth_data.timestamp);
+    data.at("asks").get_to(depth_data.asks);
+    data.at("bids").get_to(depth_data.bids);
 
-    return depth;
-
+    return {std::move(depth_data)};
 
 }
