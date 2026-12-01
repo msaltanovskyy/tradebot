@@ -5,7 +5,7 @@
 GetCandlesDataFutures::~GetCandlesDataFutures() = default;
 
 
-std::vector<CandlesData> GetCandlesDataFutures::response_get_candles_data() {
+std::vector<CandlesDataFutures> GetCandlesDataFutures::response_get_candles_data() {
 
     std::map<std::string, std::string> params = {
         {"symbol", market},
@@ -24,9 +24,9 @@ std::vector<CandlesData> GetCandlesDataFutures::response_get_candles_data() {
 
     nlohmann::json data = nlohmann::json::parse(response.text).at("data");
 
-    std::vector<CandlesData> candles;
+    std::vector<CandlesDataFutures> candles;
     for (const auto& item : data) {
-        CandlesData candle;
+        CandlesDataFutures candle;
         item.at("open").get_to(candle.open);
         item.at("close").get_to(candle.close);
         item.at("volume").get_to(candle.volume);

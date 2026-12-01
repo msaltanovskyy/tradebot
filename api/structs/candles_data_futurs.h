@@ -6,7 +6,7 @@
 #define TRADEBOTV2_CANDLESDATA_H
 #include <string>
 
-struct CandlesData {
+struct CandlesDataFutures {
     std::string open;
     std::string close;
     std::string high;

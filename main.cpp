@@ -3,11 +3,11 @@
 
 int main() {
 
-    GetCandlesDataFutures candles_data_tf_1h("BTC-USD","1h",500,"https://open-api.bingx.com",
+    GetCandlesDataFutures candles_data_tf_1h("BTC-USD","1h",200,"https://open-api.bingx.com",
         "/openApi/cswap/v1/market/klines", 1);
-    GetCandlesDataFutures candles_data_tf_4h("BTC-USD","4h",500,"https://open-api.bingx.com",
+    GetCandlesDataFutures candles_data_tf_4h("BTC-USD","4h",200,"https://open-api.bingx.com",
     "/openApi/cswap/v1/market/klines", 1);
-    GetCandlesDataFutures candles_data_tf_1d("BTC-USD","1d",500,"https://open-api.bingx.com",
+    GetCandlesDataFutures candles_data_tf_1d("BTC-USD","1d",200,"https://open-api.bingx.com",
     "/openApi/cswap/v1/market/klines", 1);
 
     std::thread t1(&GetCandlesDataFutures::response_get_candles_data, &candles_data_tf_1h);

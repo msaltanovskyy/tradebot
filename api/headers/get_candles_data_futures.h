@@ -7,7 +7,7 @@
 
 #include <string>
 #include <vector>
-#include "../structs/CandlesData.h"
+#include "../structs/candles_data_futurs.h"
 
 
 class GetCandlesDataFutures {
@@ -35,7 +35,7 @@ public:
 
     ~GetCandlesDataFutures();
 
-    std::vector<CandlesData> response_get_candles_data();
+    std::vector<CandlesDataFutures> response_get_candles_data();
 
 };
 
