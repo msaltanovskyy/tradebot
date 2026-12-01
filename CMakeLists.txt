@@ -9,12 +9,13 @@ add_executable(tradebotV2 main.cpp
         apis/get_candles_data_futures.cpp
         apis/headers/get_candles_data_futures.h
         apis/structs/candles_data_futurs.h
-        apis/structs/candles_data_spot.h
         apis/get_depth_data.cpp
         apis/headers/get_depth_data.h
         apis/structs/depth_data.h
         core/patterns/morning_star.cpp
         core/patterns/headers/morning_star.h
-        core/patterns/structs/candles.h)
+        core/patterns/structs/candles.h
+        core/controllers/get_data_controller.cpp
+        core/controllers/headers/get_data_controller.h)
 
 target_link_libraries(tradebotV2 PRIVATE cpr::cpr)
