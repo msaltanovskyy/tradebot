@@ -1,0 +1,13 @@
+{
+  "market": "BTC-USD",
+  "timeframes": [
+    "4h",
+    "6h",
+    "8h",
+    "12h"
+  ],
+  "hostname": "https://open-api.bingx.com",
+  "route": "/openApi/cswap/v1/market/klines",
+  "limit": 200,
+  "timezone": 1
+}

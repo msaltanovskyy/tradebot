@@ -1,21 +1,26 @@
-#include "api/headers/get_candles_data_futures.h"
 #include <thread>
+#include "apis/headers/get_candles_data_futures.h"
 
 int main() {
 
-    GetCandlesDataFutures candles_data_tf_1h("BTC-USD","1h",200,"https://open-api.bingx.com",
+    GetCandlesDataFutures candles_data_tf_1("BTC-USD","4h",200,"https://open-api.bingx.com",
+"/openApi/cswap/v1/market/klines", 1);
+    GetCandlesDataFutures candles_data_tf_2("BTC-USD","6h",200,"https://open-api.bingx.com",
         "/openApi/cswap/v1/market/klines", 1);
-    GetCandlesDataFutures candles_data_tf_4h("BTC-USD","4h",200,"https://open-api.bingx.com",
+    GetCandlesDataFutures candles_data_tf_3("BTC-USD","8h",200,"https://open-api.bingx.com",
     "/openApi/cswap/v1/market/klines", 1);
-    GetCandlesDataFutures candles_data_tf_1d("BTC-USD","1d",200,"https://open-api.bingx.com",
+    GetCandlesDataFutures candles_data_tf_4("BTC-USD","12h",200,"https://open-api.bingx.com",
     "/openApi/cswap/v1/market/klines", 1);
 
-    std::thread t1(&GetCandlesDataFutures::response_get_candles_data, &candles_data_tf_1h);
-    std::thread t2(&GetCandlesDataFutures::response_get_candles_data, &candles_data_tf_4h);
-    std::thread t3(&GetCandlesDataFutures::response_get_candles_data, &candles_data_tf_1d);
+
+    std::thread t1(&GetCandlesDataFutures::response_get_candles_data, &candles_data_tf_1);
+    std::thread t2(&GetCandlesDataFutures::response_get_candles_data, &candles_data_tf_2);
+    std::thread t3(&GetCandlesDataFutures::response_get_candles_data, &candles_data_tf_3);
+    std::thread t4(&GetCandlesDataFutures::response_get_candles_data, &candles_data_tf_4);
 
     t1.join();
     t2.join();
     t3.join();
+    t4.join();
 
 }
