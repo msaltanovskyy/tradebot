@@ -1,0 +1,8 @@
+
+lib/
+
+out/
+
+.idea/
+
+compile_commands.json

@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 4.4)
+cmake_minimum_required(VERSION 4.2.3)
 project(tradebotV2)
 
 set(CMAKE_CXX_STANDARD 20)
