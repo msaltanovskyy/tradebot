@@ -5,7 +5,10 @@
 #include "../../apis/headers/get_candles_data_futures.h"
 #include "../../apis/headers/get_depth_data.h"
 
-std::vector<MarketData> get_market_data() {
+GetDataController::GetDataController() = default;
+GetDataController::~GetDataController() = default;
+
+std::vector<MarketData> GetDataController::get_market_data() {
 
   GetCandlesDataFutures candles_data_tf_1("BTC-USD", "4h", 200,
                                           "https://open-api.bingx.com",

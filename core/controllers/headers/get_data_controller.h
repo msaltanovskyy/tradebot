@@ -4,8 +4,8 @@
 
 #ifndef TRADEBOTV2_GETDATASCONTROLLER_H
 #define TRADEBOTV2_GETDATASCONTROLLER_H
-#include <string>
-#include <thread>
+#include "../../../apis/structs/candles_data_futurs.h"
+#include "../../../apis/structs/depth_data.h"
 #include <vector>
 
 struct DepthData;
@@ -17,9 +17,6 @@ struct MarketData {
 };
 
 class GetDataController {
-
-private:
-  std::vector<std::thread> threads;
 
 public:
   GetDataController();
