@@ -8,10 +8,14 @@
 #include <string>
 #include <vector>
 
+struct Depths {
+  std::vector<std::string> asks;
+  std::vector<std::string> bids;
+};
+
 struct DepthData {
-  std::uint64_t timestamp;
-  std::vector<std::vector<std::string>> asks;
-  std::vector<std::vector<std::string>> bids;
+  int64_t timestamp;
+  std::vector<Depths> data;
 };
 
 #endif // TRADEBOTV2_DEPTHDATA_H
