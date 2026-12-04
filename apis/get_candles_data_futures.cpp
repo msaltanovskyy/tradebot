@@ -1,6 +1,7 @@
 #include "headers/get_candles_data_futures.h"
 #include <cpr/cpr.h>
 #include <nlohmann/json.hpp>
+#include <stdexcept>
 
 GetCandlesDataFutures::~GetCandlesDataFutures() = default;
 
@@ -15,6 +16,10 @@ GetCandlesDataFutures::response_get_candles_data() {
 
   cpr::Parameters parameters = cpr::Parameters(params);
   cpr::Response response = cpr::Get(cpr::Url{hostname + route}, parameters);
+
+  if (response.error) {
+    throw std::runtime_error("Network errro" + response.error.message);
+  }
 
   if (response.status_code != 200) {
     throw std::runtime_error(

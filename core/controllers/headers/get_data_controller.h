@@ -1,7 +1,3 @@
-//
-// Created by makson on 12/1/26.
-//
-
 #ifndef TRADEBOTV2_GETDATASCONTROLLER_H
 #define TRADEBOTV2_GETDATASCONTROLLER_H
 #include "../../../apis/structs/candles_data_futurs.h"
@@ -11,9 +7,14 @@
 struct DepthData;
 struct CandlesDataFutures;
 
+struct Candle {
+  std::string timeframes;
+  std::vector<CandlesDataFutures> data;
+};
+
 struct MarketData {
-  std::vector<DepthData> depth_data;
-  std::vector<std::vector<CandlesDataFutures>> candles_data_futures;
+  DepthData depth_data;
+  std::vector<Candle> candle_data;
 };
 
 class GetDataController {

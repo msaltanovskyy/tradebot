@@ -5,32 +5,25 @@
 #ifndef TRADEBOTV2_GET_DEPTH_DATA_H
 #define TRADEBOTV2_GET_DEPTH_DATA_H
 
-#include <string>
-#include <vector>
 #include "../structs/depth_data.h"
+#include <string>
 
 class GetDepthData {
 
 private:
-    std::string hostname;
-    std::string route;
-    std::string market;
-    int64_t limit;
+  std::string hostname;
+  std::string route;
+  std::string market;
+  int64_t limit;
+
 public:
-    GetDepthData(
-        std::string hostname,
-        std::string route,
-        std::string market,
-        int64_t limit)
-    :hostname(std::move(hostname)),
-    route(std::move(route)),
-    market(std::move(market)),
-    limit(limit){}
-    ~GetDepthData();
+  GetDepthData(std::string hostname, std::string route, std::string market,
+               int64_t limit)
+      : hostname(std::move(hostname)), route(std::move(route)),
+        market(std::move(market)), limit(limit) {}
+  ~GetDepthData();
 
-    std::vector<DepthData> get_depth_data_response();
-
+  DepthData get_depth_data_response();
 };
 
-
-#endif //TRADEBOTV2_GET_DEPTH_DATA_H
+#endif // TRADEBOTV2_GET_DEPTH_DATA_H

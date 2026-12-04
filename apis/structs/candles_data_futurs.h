@@ -7,13 +7,12 @@
 #include <string>
 
 struct CandlesDataFutures {
-    std::string open;
-    std::string close;
-    std::string high;
-    std::string low;
-    std::string volume;
-    int time;
+  std::string open;
+  std::string close;
+  std::string high;
+  std::string low;
+  std::string volume;
+  int64_t time;
 };
 
-
-#endif //TRADEBOTV2_CANDLESDATA_H
+#endif // TRADEBOTV2_CANDLESDATA_H

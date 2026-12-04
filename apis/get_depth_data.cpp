@@ -3,13 +3,15 @@
 //
 
 #include "headers/get_depth_data.h"
+#include "structs/depth_data.h"
 #include <cpr/cpr.h>
 #include <map>
 #include <nlohmann/json.hpp>
+#include <string>
 
 GetDepthData::~GetDepthData() = default;
 
-std::vector<DepthData> GetDepthData::get_depth_data_response() {
+DepthData GetDepthData::get_depth_data_response() {
 
   std::map<std::string, std::string> params{{"symbol", market},
                                             {"limit", std::to_string(limit)}};
@@ -35,5 +37,5 @@ std::vector<DepthData> GetDepthData::get_depth_data_response() {
 
   result.data.push_back(std::move(depths));
 
-  return {std::move(result)};
+  return result;
 }
