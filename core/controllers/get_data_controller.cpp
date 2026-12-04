@@ -11,7 +11,7 @@ GetDataController::~GetDataController() = default;
 std::vector<MarketData> GetDataController::get_market_data() {
   auto fetch_candles = [](const std::string &tf) {
     GetCandlesDataFutures req("BTC-USDT", tf, 200, "https://open-api.bingx.com",
-                              "/openApi/swap/v3/quote/klines", 1);
+                              "/openApi/swap/v3/quote/klines");
     return req.response_get_candles_data();
   };
 

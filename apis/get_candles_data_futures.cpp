@@ -11,7 +11,6 @@ GetCandlesDataFutures::response_get_candles_data() {
   std::map<std::string, std::string> params = {
       {"symbol", market},
       {"interval", timeframe},
-      {"timeZone", std::to_string(t_zone)},
       {"limit", std::to_string(limit)}};
 
   cpr::Parameters parameters = cpr::Parameters(params);
