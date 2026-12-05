@@ -17,12 +17,23 @@ struct MarketData {
   std::vector<Candle> candle_data;
 };
 
+struct Config {
+  std::string market;
+  std::string timeframe;
+  std::string hostname;
+  std::string route_candle;
+  std::string route_depth;
+  int limit_candles;
+  int limit_depth;
+};
+
 class GetDataController {
 
 public:
   GetDataController();
   ~GetDataController();
   std::vector<MarketData> get_market_data();
+  Config get_config();
 };
 
 #endif // TRADEBOTV2_GETDATASCONTROLLER_H

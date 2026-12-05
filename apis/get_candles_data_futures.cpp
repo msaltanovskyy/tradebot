@@ -17,13 +17,13 @@ GetCandlesDataFutures::response_get_candles_data() {
   cpr::Response response = cpr::Get(cpr::Url{hostname + route}, parameters);
 
   if (response.error) {
-    throw std::runtime_error("Network errro" + response.error.message);
+    throw std::runtime_error("Network error" + response.error.message);
   }
 
   if (response.status_code != 200) {
-    throw std::runtime_error(
-        "HTTP request failed: " + std::to_string(response.status_code) +
-        ", response: " + response.text);
+    throw std::runtime_error("HTTP request failed to get candles: " +
+                             std::to_string(response.status_code) +
+                             ", response: " + response.text);
   }
 
   nlohmann::json data = nlohmann::json::parse(response.text).at("data");
