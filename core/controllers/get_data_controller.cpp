@@ -20,6 +20,7 @@ Config GetDataController::get_config() {
   }
 
   json parsed_config = json::parse(file);
+  file.close();
 
   Config config;
   parsed_config.at("market").get_to(config.market);
@@ -61,10 +62,10 @@ std::vector<MarketData> GetDataController::get_market_data() {
   MarketData market_data;
   market_data.depth_data = depth.get();
 
-  market_data.candle_data.push_back({"4h", tf_1.get()});
-  market_data.candle_data.push_back({"6h", tf_2.get()});
-  market_data.candle_data.push_back({"8h", tf_3.get()});
-  market_data.candle_data.push_back({"12h", tf_4.get()});
+  market_data.candle_data.push_back({config.timeframes.at(0), tf_1.get()});
+  market_data.candle_data.push_back({config.timeframes.at(1), tf_2.get()});
+  market_data.candle_data.push_back({config.timeframes.at(2), tf_3.get()});
+  market_data.candle_data.push_back({config.timeframes.at(3), tf_4.get()});
 
   std::vector<MarketData> data;
   data.push_back(std::move(market_data));
