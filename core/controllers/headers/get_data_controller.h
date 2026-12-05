@@ -2,6 +2,7 @@
 #define TRADEBOTV2_GETDATASCONTROLLER_H
 #include "../../../apis/structs/candles_data_futurs.h"
 #include "../../../apis/structs/depth_data.h"
+#include <array>
 #include <vector>
 
 struct DepthData;
@@ -16,10 +17,9 @@ struct MarketData {
   DepthData depth_data;
   std::vector<Candle> candle_data;
 };
-
 struct Config {
   std::string market;
-  std::string timeframe;
+  std::array<std::string, 4> timeframes;
   std::string hostname;
   std::string route_candle;
   std::string route_depth;

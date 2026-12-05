@@ -23,7 +23,7 @@ Config GetDataController::get_config() {
 
   Config config;
   parsed_config.at("market").get_to(config.market);
-  // parsed_config.at("timeframes").get_to(config.timeframe);
+  parsed_config.at("timeframes").get_to(config.timeframes);
   parsed_config.at("limit_candles").get_to(config.limit_candles);
   parsed_config.at("limit_depth").get_to(config.limit_depth);
   parsed_config.at("hostname").get_to(config.hostname);
@@ -43,10 +43,14 @@ std::vector<MarketData> GetDataController::get_market_data() {
     return req.response_get_candles_data();
   };
 
-  auto tf_1 = std::async(std::launch::async, fetch_candles, "4h");
-  auto tf_2 = std::async(std::launch::async, fetch_candles, "6h");
-  auto tf_3 = std::async(std::launch::async, fetch_candles, "8h");
-  auto tf_4 = std::async(std::launch::async, fetch_candles, "12h");
+  auto tf_1 =
+      std::async(std::launch::async, fetch_candles, config.timeframes.at(0));
+  auto tf_2 =
+      std::async(std::launch::async, fetch_candles, config.timeframes.at(1));
+  auto tf_3 =
+      std::async(std::launch::async, fetch_candles, config.timeframes.at(2));
+  auto tf_4 =
+      std::async(std::launch::async, fetch_candles, config.timeframes.at(3));
 
   auto depth = std::async(std::launch::async, [&config]() {
     GetDepthData req(config.hostname, config.route_depth, config.market,
@@ -58,8 +62,8 @@ std::vector<MarketData> GetDataController::get_market_data() {
   market_data.depth_data = depth.get();
 
   market_data.candle_data.push_back({"4h", tf_1.get()});
-  market_data.candle_data.push_back({"8h", tf_2.get()});
-  market_data.candle_data.push_back({"6h", tf_3.get()});
+  market_data.candle_data.push_back({"6h", tf_2.get()});
+  market_data.candle_data.push_back({"8h", tf_3.get()});
   market_data.candle_data.push_back({"12h", tf_4.get()});
 
   std::vector<MarketData> data;
