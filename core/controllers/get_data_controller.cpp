@@ -12,6 +12,13 @@ using json = nlohmann::json;
 GetDataController::GetDataController() = default;
 GetDataController::~GetDataController() = default;
 
+/*
+ *TODO: add cash for config
+ *{last_valid_config}
+ *{check_is_changed}
+ *
+ **/
+
 Config GetDataController::get_config() {
   std::ifstream file("./../../apis/config.json");
 
@@ -36,7 +43,7 @@ Config GetDataController::get_config() {
 
 std::vector<MarketData> GetDataController::get_market_data() {
 
-  auto config = get_config();
+  const auto config = get_config();
 
   auto fetch_candles = [&config](const std::string &tf) {
     GetCandlesDataFutures req(config.market, tf, config.limit_candles,
