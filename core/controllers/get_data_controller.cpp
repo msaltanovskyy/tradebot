@@ -3,6 +3,7 @@
 #include "../../apis/headers/get_depth_data.h"
 #include <fstream>
 #include <future>
+#include <iostream>
 #include <nlohmann/json.hpp>
 #include <string>
 #include <vector>
@@ -14,31 +15,38 @@ GetDataController::~GetDataController() = default;
 
 /*
  *TODO: add cash for config
- *{last_valid_config}
  *{check_is_changed}
- *
  **/
 
 Config GetDataController::get_config() {
+
   std::ifstream file("./../../apis/config.json");
 
   if (!file.is_open()) {
     throw std::runtime_error("Failed to open config.json");
   }
 
-  json parsed_config = json::parse(file);
-  file.close();
+  try {
 
-  Config config;
-  parsed_config.at("market").get_to(config.market);
-  parsed_config.at("timeframes").get_to(config.timeframes);
-  parsed_config.at("limit_candles").get_to(config.limit_candles);
-  parsed_config.at("limit_depth").get_to(config.limit_depth);
-  parsed_config.at("hostname").get_to(config.hostname);
-  parsed_config.at("route_candle").get_to(config.route_candle);
-  parsed_config.at("route_depth").get_to(config.route_depth);
+    json parsed_config = json::parse(file);
+    file.close();
 
-  return config;
+    Config config;
+    parsed_config.at("market").get_to(config.market);
+    parsed_config.at("timeframes").get_to(config.timeframes);
+    parsed_config.at("limit_candles").get_to(config.limit_candles);
+    parsed_config.at("limit_depth").get_to(config.limit_depth);
+    parsed_config.at("hostname").get_to(config.hostname);
+    parsed_config.at("route_candle").get_to(config.route_candle);
+    parsed_config.at("route_depth").get_to(config.route_depth);
+
+    return config;
+
+  } catch (const json::parse_error &e) {
+    std::cout << "Parsing error: " << e.what() << " byte: " << e.byte
+              << std::endl;
+    throw;
+  }
 }
 
 std::vector<MarketData> GetDataController::get_market_data() {
