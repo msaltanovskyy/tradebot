@@ -1,0 +1,3 @@
+#ifndef TRADEBOTV2_HAMMER
+
+#endif // !TRADEBOTV2_HAMMER

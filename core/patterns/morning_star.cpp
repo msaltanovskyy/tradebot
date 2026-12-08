@@ -3,7 +3,7 @@
 #include <iostream>
 #include <string>
 
-void MorningStarPattern::result(std::vector<MarketData> &data) const {
+void MorningStarPattern::result(std::vector<MarketData> data) const {
 
   const double m = 0.3;
 

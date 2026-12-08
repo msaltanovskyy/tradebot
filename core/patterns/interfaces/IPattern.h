@@ -17,10 +17,9 @@
 
 class IPattern {
 public:
-  IPattern();
+  IPattern() = default;
   ~IPattern() = default;
-  virtual void result(std::vector<MarketData> &data, int candles) const = 0;
-  virtual void result(std::vector<MarketData> &data) const = 0;
+  virtual void result(std::vector<MarketData> data) const = 0;
 };
 
 #endif // !TRADEBOTV2_IPATTERN

@@ -29,7 +29,6 @@ Config GetDataController::get_config() {
   try {
 
     json parsed_config = json::parse(file);
-    file.close();
 
     Config config;
     parsed_config.at("market").get_to(config.market);
