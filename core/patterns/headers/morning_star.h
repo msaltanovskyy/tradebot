@@ -8,7 +8,7 @@ class MorningStarPattern : public IPattern {
 public:
   MorningStarPattern() = default;
   ~MorningStarPattern() = default;
-  void result(std::vector<MarketData> data) const override;
+  void result(std::vector<MarketData> &data) const override;
 };
 
 #endif // TRADEBOTV2_MORNING_STAR_H

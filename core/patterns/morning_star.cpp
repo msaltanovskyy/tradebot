@@ -31,7 +31,7 @@ double period_ema(const std::vector<double> &closes, size_t pos,
   return ema;
 }
 
-void MorningStarPattern::result(std::vector<MarketData> data) const {
+void MorningStarPattern::result(std::vector<MarketData> &data) const {
 
   const double m = 0.3;
 

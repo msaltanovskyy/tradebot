@@ -1,6 +1,5 @@
 #include "core/controllers/headers/get_data_controller.h"
 #include "core/patterns/headers/core_patterns.h"
-#include <iostream>
 
 int main() {
 

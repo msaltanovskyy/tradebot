@@ -5,4 +5,6 @@
 PatternsResult CorePatterns::executable(std::vector<MarketData> &data) {
   MorningStarPattern morning_star;
   morning_star.result(data);
+
+  return {};
 }
