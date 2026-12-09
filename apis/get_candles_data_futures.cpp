@@ -1,5 +1,9 @@
 #include "headers/get_candles_data_futures.h"
+#include "cpr/timeout.h"
+#include "structs/candles_data_futurs.h"
+#include <algorithm>
 #include <cpr/cpr.h>
+#include <functional>
 #include <nlohmann/json.hpp>
 #include <stdexcept>
 
@@ -14,7 +18,8 @@ GetCandlesDataFutures::response_get_candles_data() {
       {"limit", std::to_string(limit)}};
 
   cpr::Parameters parameters = cpr::Parameters(params);
-  cpr::Response response = cpr::Get(cpr::Url{hostname + route}, parameters);
+  cpr::Response response =
+      cpr::Get(cpr::Url{hostname + route}, parameters, cpr::Timeout(10000));
 
   if (response.error) {
     throw std::runtime_error("Network error" + response.error.message);
@@ -39,6 +44,8 @@ GetCandlesDataFutures::response_get_candles_data() {
     item.at("time").get_to(candle.time);
     candles.push_back(std::move(candle));
   };
+
+  std::ranges::sort(candles, std::ranges::greater{}, &CandlesDataFutures::time);
 
   return candles;
 }
