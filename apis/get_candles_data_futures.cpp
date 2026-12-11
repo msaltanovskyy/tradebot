@@ -1,4 +1,5 @@
 #include "headers/get_candles_data_futures.h"
+#include "../apis/structs/candle_data.h"
 #include "cpr/timeout.h"
 #include "structs/candles_data_futurs.h"
 #include <algorithm>
@@ -6,11 +7,26 @@
 #include <functional>
 #include <nlohmann/json.hpp>
 #include <stdexcept>
+#include <string>
+#include <vector>
 
 GetCandlesDataFutures::~GetCandlesDataFutures() = default;
 
-std::vector<CandlesDataFutures>
-GetCandlesDataFutures::response_get_candles_data() {
+CandleData convert_data(CandlesDataFuturesApiDto &data) {
+
+  auto &[open, close, volume, high, low, time] = data;
+
+  CandleData candle{.open = std::stod(open),
+                    .close = std::stod(close),
+                    .volume = std::stod(volume),
+                    .high = std::stod(high),
+                    .low = std::stod(low),
+                    .time = time};
+
+  return candle;
+}
+
+std::vector<CandleData> GetCandlesDataFutures::response_get_candles_data() {
 
   std::map<std::string, std::string> params = {
       {"symbol", market},
@@ -33,19 +49,20 @@ GetCandlesDataFutures::response_get_candles_data() {
 
   nlohmann::json data = nlohmann::json::parse(response.text).at("data");
 
-  std::vector<CandlesDataFutures> candles;
+  std::vector<CandleData> candles;
   for (const auto &item : data) {
-    CandlesDataFutures candle;
+    CandlesDataFuturesApiDto candle;
     item.at("open").get_to(candle.open);
     item.at("close").get_to(candle.close);
     item.at("volume").get_to(candle.volume);
     item.at("low").get_to(candle.low);
     item.at("high").get_to(candle.high);
     item.at("time").get_to(candle.time);
-    candles.push_back(std::move(candle));
+    auto data = convert_data(candle);
+    candles.push_back(convert_data(candle));
   };
 
-  std::ranges::sort(candles, std::ranges::greater{}, &CandlesDataFutures::time);
+  std::ranges::sort(candles, std::ranges::greater{}, &CandleData::time);
 
   return candles;
 }

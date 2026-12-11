@@ -10,13 +10,14 @@ struct CandlesDataFutures;
 
 struct Candle {
   std::string timeframes;
-  std::vector<CandlesDataFutures> data;
+  std::vector<CandlesDataFuturesApiDto> data;
 };
 
 struct MarketData {
   DepthData depth_data;
   std::vector<Candle> candle_data;
 };
+
 struct Config {
   std::string market;
   std::array<std::string, 4> timeframes;

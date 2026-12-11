@@ -5,7 +5,7 @@
 #ifndef TRADEBOTV2_CONNECTION_H
 #define TRADEBOTV2_CONNECTION_H
 
-#include "../structs/candles_data_futurs.h"
+#include "../../apis/structs/candle_data.h"
 #include <string>
 #include <vector>
 
@@ -26,7 +26,7 @@ public:
 
   ~GetCandlesDataFutures();
 
-  std::vector<CandlesDataFutures> response_get_candles_data();
+  std::vector<CandleData> response_get_candles_data();
 };
 
 #endif // TRADEBOTV2_CONNECTION_H

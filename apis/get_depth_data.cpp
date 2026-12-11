@@ -1,7 +1,3 @@
-//
-// Created by makson on 11/26/26.
-//
-
 #include "headers/get_depth_data.h"
 #include "cpr/timeout.h"
 #include "structs/depth_data.h"
@@ -22,7 +18,6 @@ DepthData GetDepthData::get_depth_data_response() {
       cpr::Get(cpr::Url(hostname + route), parameters, cpr::Timeout(10000));
 
   if (response.error) {
-    cpr::Timeout(10000);
     throw std::runtime_error("Network error" + response.error.message);
   }
   if (response.status_code != 200) {
