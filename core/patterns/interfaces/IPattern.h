@@ -1,7 +1,7 @@
 #ifndef TRADEBOTV2_IPATTERN
 #define TRADEBOTV2_IPATTERN
 
-#include "../../controllers/headers/get_data_controller.h"
+#include "../../models/market_data.h"
 #include <vector>
 
 /*TODO:

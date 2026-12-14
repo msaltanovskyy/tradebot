@@ -4,7 +4,6 @@
 #include <ctime>
 #include <iomanip>
 #include <iostream>
-#include <string>
 #include <vector>
 
 double period_ema(const std::vector<double> &closes, size_t pos,
@@ -40,17 +39,17 @@ void MorningStarPattern::result(std::vector<MarketData> &data) const {
 
       std::vector<double> closes;
       for (auto &candle : c.data) {
-        closes.push_back(std::stod(candle.close));
+        closes.push_back((candle.close));
       }
 
       for (size_t i = 3; i < c.data.size(); ++i) {
-        const double first_open = std::stod(c.data[i].open);
+        const double first_open = (c.data[i].open);
         const double first_close = closes[i];
 
-        const double second_open = std::stod(c.data[i - 1].open);
+        const double second_open = c.data[i - 1].open;
         const double second_close = closes[i - 1];
 
-        const double third_open = std::stod(c.data[i - 2].open);
+        const double third_open = c.data[i - 2].open;
         const double third_close = closes[i - 2];
 
         const double first_body = first_open - first_close;
