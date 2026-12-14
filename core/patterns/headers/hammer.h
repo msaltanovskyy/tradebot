@@ -2,7 +2,7 @@
 #define TRADEBOTV2_HAMMER
 #include "../interfaces/IPattern.h"
 
-class HammerPattern : IPattern {
+class HammerPattern : public IPattern {
 public:
   HammerPattern() = default;
   ~HammerPattern() = default;

@@ -1,5 +1,8 @@
 #include "headers/hammer.h"
+#include <algorithm>
+#include <cmath>
 #include <cstddef>
+#include <ctime>
 #include <iomanip>
 #include <iostream>
 
@@ -15,11 +18,11 @@ void HammerPattern::result(MarketData &data) const {
       double total_range = c.data[i].high - c.data[i].low;
 
       bool is_hammer = (total_range > 0) && (body > 0) &&
-                       (lower_shadow >= 2 * body) &&
+                       (lower_shadow >= 0.6 * body) &&
                        (upper_shadow <= 0.1 * total_range);
 
       if (is_hammer) {
-        time_t t = c.data[i - 2].time / 1000;
+        time_t t = c.data[i].time / 1000;
         std::cout << "hammer " << std::put_time(std::gmtime(&t), "%d.%m %H:%M")
                   << " UTC, " << "timeframe: " << c.timeframes << "\n";
       }

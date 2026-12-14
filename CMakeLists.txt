@@ -19,6 +19,9 @@ add_executable(tradebotV2 main.cpp
         core/controllers/get_data_controller.cpp
         core/controllers/headers/get_data_controller.h
         core/patterns/headers/core_patterns.h
-        core/patterns/core_patterns.cpp)
+        core/patterns/core_patterns.cpp
+        core/models/market_data.h
+        core/patterns/headers/reverse_hammer.h
+        core/patterns/reverse_hammer.cpp)
 
 target_link_libraries(tradebotV2 PRIVATE cpr::cpr)
