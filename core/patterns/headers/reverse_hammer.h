@@ -8,7 +8,7 @@ class ReverseHammer : public IPattern {
 public:
   ~ReverseHammer() = default;
   ReverseHammer() = default;
-  void result(MarketData &data);
+  void result(MarketData &data) const override;
 };
 
 #endif /* ifndef TRADEBOTV2_REVERSE_HAMMER_H */
