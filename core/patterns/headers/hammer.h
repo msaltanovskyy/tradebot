@@ -1,14 +1,13 @@
 #ifndef TRADEBOTV2_HAMMER
 #define TRADEBOTV2_HAMMER
 #include "../interfaces/IPattern.h"
-#include <vector>
 
-class Hammer : IPattern {
+class HammerPattern : IPattern {
 public:
-  Hammer();
-  ~Hammer();
+  HammerPattern() = default;
+  ~HammerPattern() = default;
 
-  void result(std::vector<MarketData> &data);
+  void result(MarketData &data) const override;
 };
 
 #endif // !TRADEBOTV2_HAMMER

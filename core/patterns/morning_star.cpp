@@ -68,9 +68,10 @@ void MorningStarPattern::result(MarketData &data) const {
 
       if (is_first_bearish && is_second_small && is_second_low &&
           is_third_bullish && is_downtrend) {
-        std::time_t t = c.data[i - 2].time / 1000;
+        time_t t = c.data[i - 2].time / 1000;
         std::cout << "morning_star "
-                  << std::put_time(std::gmtime(&t), "%d.%m %H:%M") << " UTC\n";
+                  << std::put_time(std::gmtime(&t), "%d.%m %H:%M") << " UTC, "
+                  << "timeframe: " << c.timeframes << "\n";
       }
     }
   }
