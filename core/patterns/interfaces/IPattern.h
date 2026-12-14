@@ -2,7 +2,6 @@
 #define TRADEBOTV2_IPATTERN
 
 #include "../../models/market_data.h"
-#include <vector>
 
 /*TODO:
  * 1.Bullishe:
@@ -19,7 +18,7 @@ class IPattern {
 public:
   IPattern() = default;
   virtual ~IPattern() = default;
-  virtual void result(std::vector<MarketData> &data) const = 0;
+  virtual void result(MarketData &data) const = 0;
 };
 
 #endif // !TRADEBOTV2_IPATTERN

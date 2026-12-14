@@ -48,7 +48,7 @@ Config GetDataController::get_config() {
   }
 }
 
-std::vector<MarketData> GetDataController::get_market_data() {
+MarketData GetDataController::get_market_data() {
 
   const auto config = get_config();
 
@@ -81,7 +81,5 @@ std::vector<MarketData> GetDataController::get_market_data() {
   market_data.candle_data.push_back({config.timeframes.at(2), tf_3.get()});
   market_data.candle_data.push_back({config.timeframes.at(3), tf_4.get()});
 
-  std::vector<MarketData> data;
-  data.push_back(std::move(market_data));
-  return data;
+  return market_data;
 }

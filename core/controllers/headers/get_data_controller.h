@@ -19,7 +19,7 @@ class GetDataController {
 public:
   GetDataController();
   ~GetDataController();
-  std::vector<MarketData> get_market_data();
+  MarketData get_market_data();
   Config get_config();
 };
 
