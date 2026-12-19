@@ -58,6 +58,7 @@ std::vector<CandleData> GetCandlesDataFutures::response_get_candles_data() {
     item.at("low").get_to(candle.low);
     item.at("high").get_to(candle.high);
     item.at("time").get_to(candle.time);
+    auto data = convert_data(candle);
     candles.push_back(convert_data(candle));
   };
 
